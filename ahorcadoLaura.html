@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ahorcado FNAF - Pixel Horror</title>
+    <link rel="stylesheet" href="ahorcadoLaura.css">
+</head>
+<body>
+    <!-- Efectos de jumpscare -->
+    <div id="jumpscare-effect" class="jumpscare-effect"></div>
+    <img id="jumpscare-image" class="jumpscare-image" src="" alt="Jumpscare">
+    
+    <!-- Interfaz principal del juego -->
+    <div class="container">
+        <h1>Five Nights at Hangman</h1>
+
+        <div id="start-screen" class="screen">
+            <h2>Elige tu Pesadilla</h2>
+            
+            <label for="category-select">Categoría de Palabras:</label>
+            <select id="category-select">
+                <option value="FNAF_1">FNAF 1 (Animatrónicos y Ubicaciones)</option>
+                <option value="FNAF_2">FNAF 2 (Juguetes y Nombres)</option>
+                <option value="GENERAL">General (Terror y Videojuegos)</option>
+            </select>
+            
+            <label for="hangman-select">Elige tu Animatrónico (el Ahorcado):</label>
+            <select id="hangman-select">
+                <option value="freddy">Freddy Fazbear</option>
+                <option value="bonnie">Bonnie</option>
+                <option value="chica">Chica</option>
+                <option value="foxy">Foxy</option>
+                <option value="springtrap">Springtrap</option>
+                <option value="puppet">Puppet</option>
+            </select>
+            
+            <button id="start-game-button" class="start-button">INICIAR NOCHE</button>
+        </div>
+
+        <div id="game-screen" class="screen hidden">
+            <div id="hangman-figure" class="figure"></div>
+            
+            <div class="word-display" id="word-display"></div>
+            <div class="message" id="message">¡Adivina la palabra y sobrevive la noche!</div>
+            
+            <div class="input-area">
+                <input type="text" id="guess-input" maxlength="1" placeholder="LETRA">
+                <button id="guess-button">ADIVINAR</button>
+            </div>
+            
+            <div class="guesses-container">
+                <p>Letras usadas:</p>
+                <div id="guessed-letters" class="guessed-letters"></div>
+            </div>
+            <p class="attempts">Intentos restantes: <span id="mistakes-left">12</span></p>
+        </div>
+
+        <div id="result-screen" class="screen hidden overlay">
+            <h2 id="result-text"></h2>
+            <img id="result-image" src="" alt="Resultado del juego">
+            <button id="restart-button">VOLVER A EMPEZAR</button>
+        </div>
+    </div>
+
+    <!-- Elementos de audio -->
+    <audio id="bg-music" loop></audio>
+    <audio id="jumpscare-sound"></audio>
+    <audio id="win-sound"></audio>
+
+    <script src="ahorcadoLaura.js"></script>
+</body>
+</html>
